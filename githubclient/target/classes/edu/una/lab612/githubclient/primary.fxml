@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.una.lab612.githubclient.PrimaryController">
+
+  <!-- Barra superior: buscador -->
+  <top>
+    <HBox spacing="10">
+      <children>
+        <Label text="Usuario GitHub:"/>
+        <TextField fx:id="txtUser" promptText="octocat" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnBuscar" text="Buscar" onAction="#buscar"/>
+        <Label fx:id="lblEstado" text=""/>
+      </children>
+      <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+      </padding>
+    </HBox>
+  </top>
+
+  <!-- Cuerpo: panel dividido (izq: perfil/repos, der: gráfico + porcentajes) -->
+  <center>
+    <SplitPane dividerPositions="0.5">
+      <items>
+
+        <!-- IZQUIERDA: Perfil + Repos -->
+        <VBox spacing="12">
+          <TitledPane text="Perfil" expanded="true">
+            <content>
+              <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                  <ColumnConstraints minWidth="110"/>
+                  <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <children>
+                  <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                  <Label fx:id="lblNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                         style="-fx-font-size:16px;-fx-font-weight:bold;"/>
+
+                  <Label text="Bio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                  <Label fx:id="lblBio" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                  <Label text="Seguidores/Seguidos:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                  <Label fx:id="lblSeg" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </children>
+                <padding>
+                  <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+              </GridPane>
+            </content>
+          </TitledPane>
+
+          <TitledPane text="Repositorios públicos" expanded="true" VBox.vgrow="ALWAYS">
+            <content>
+              <ListView fx:id="lstRepos" VBox.vgrow="ALWAYS"/>
+            </content>
+          </TitledPane>
+
+          <padding>
+            <Insets top="12" right="12" bottom="12" left="12"/>
+          </padding>
+        </VBox>
+
+        <!-- DERECHA: gráfico de lenguajes + porcentajes -->
+        <VBox spacing="8">
+          <children>
+            <Label text="Lenguajes (conteo por repo)"/>
+            <PieChart fx:id="chartLenguajes" VBox.vgrow="ALWAYS"/>
+
+            <!-- NUEVO: lista de porcentajes por lenguaje -->
+            <Label text="Porcentajes por lenguaje"/>
+            <ListView fx:id="lstLangs" prefHeight="160"/>
+          </children>
+          <padding>
+            <Insets top="12" right="12" bottom="12" left="12"/>
+          </padding>
+        </VBox>
+
+      </items>
+    </SplitPane>
+  </center>
+
+</BorderPane>
